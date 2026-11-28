@@ -207,65 +207,112 @@ export function TourRecorder() {
       {
         delay: 500,
         step: 1,
-        subtitle: "1/6: Architectural Vision & Master Branding — Taste AI Platform",
+        subtitle: "1/10: Jeevan AI — Cross-Category Cultural Intelligence Platform",
         action: () => {
           window.scrollTo({ top: 0, behavior: "smooth" });
         },
       },
       {
-        delay: 4500,
+        delay: 12000,
         step: 2,
-        subtitle: "2/6: Real-time Telemetry & 5.5M+ Node Qloo Taste Graph Health",
+        subtitle: "2/10: Live Telemetry HUD — 5.5M+ Indexed Taste Graph Nodes & Lift",
         action: () => {
           const telemetry = document.querySelector("#telemetry-bar");
           if (telemetry) {
             telemetry.scrollIntoView({ behavior: "smooth", block: "center" });
           } else {
-            window.scrollTo({ top: 350, behavior: "smooth" });
+            window.scrollTo({ top: 420, behavior: "smooth" });
           }
         },
       },
       {
-        delay: 8500,
+        delay: 24000,
         step: 3,
-        subtitle: "3/6: Spatial Travel Concierge — Resolving Nolan & Radiohead in Tokyo",
+        subtitle: "3/10: Spatial Travel Concierge — Nolan + Radiohead + Tadao Ando in Tokyo",
         action: () => {
           triggerDashboardAction("switch-tab", { tab: "travel" });
+          triggerDashboardAction("select-preset", { presetId: "architectural" });
           triggerDashboardAction("select-city", { city: "Tokyo" });
-          window.scrollTo({ top: 600, behavior: "smooth" });
-        },
-      },
-      {
-        delay: 14000,
-        step: 4,
-        subtitle: "4/6: Maximin Match Matrix — Algorithmic Fairness & 3-Act Date Plan",
-        action: () => {
-          triggerDashboardAction("switch-tab", { tab: "match" });
-          window.scrollTo({ top: 620, behavior: "smooth" });
-        },
-      },
-      {
-        delay: 19500,
-        step: 5,
-        subtitle: "5/6: Brand Direction Studio — 5-Tone Color Swatches, Sonic & Wardrobe",
-        action: () => {
-          triggerDashboardAction("switch-tab", { tab: "studio" });
+          triggerDashboardAction("filter-time", { slot: "all" });
           window.scrollTo({ top: 640, behavior: "smooth" });
         },
       },
       {
-        delay: 25000,
-        step: 6,
-        subtitle: "6/6: Taste Topology & Equalizer — Live Multi-Axis SVG Radar & Modulators",
+        delay: 38000,
+        step: 4,
+        subtitle: "4/10: Chronological Slot Filtering — Curated Morning & Evening Venues",
         action: () => {
-          triggerDashboardAction("switch-tab", { tab: "topology" });
+          triggerDashboardAction("filter-time", { slot: "morning" });
+          setTimeout(() => triggerDashboardAction("filter-time", { slot: "evening" }), 4500);
+          setTimeout(() => triggerDashboardAction("filter-time", { slot: "all" }), 9000);
+          window.scrollTo({ top: 760, behavior: "smooth" });
+        },
+      },
+      {
+        delay: 52000,
+        step: 5,
+        subtitle: "5/10: Cross-City & Aesthetic Switching — Nocturne Couture & Modular Synth",
+        action: () => {
+          triggerDashboardAction("select-preset", { presetId: "melancholy" });
+          setTimeout(() => triggerDashboardAction("select-preset", { presetId: "electronic" }), 8000);
+          window.scrollTo({ top: 820, behavior: "smooth" });
+        },
+      },
+      {
+        delay: 70000,
+        step: 6,
+        subtitle: "6/10: Maximin Match Matrix — 93.4% Mutual Floor & 3-Act Date Plan",
+        action: () => {
+          triggerDashboardAction("switch-tab", { tab: "match" });
+          window.scrollTo({ top: 640, behavior: "smooth" });
+        },
+      },
+      {
+        delay: 90000,
+        step: 7,
+        subtitle: "7/10: Brand Direction Studio — 5-Tone Color Palette, Sonic & Wardrobe",
+        action: () => {
+          triggerDashboardAction("switch-tab", { tab: "studio" });
           window.scrollTo({ top: 650, behavior: "smooth" });
         },
       },
       {
-        delay: 31000,
-        step: 6,
-        subtitle: "Prototype Tour Complete — Finalizing Video Capture...",
+        delay: 110000,
+        step: 8,
+        subtitle: "8/10: Taste Topology & Equalizer — Live Multi-Axis SVG Radar Modulation",
+        action: () => {
+          triggerDashboardAction("switch-tab", { tab: "topology" });
+          triggerDashboardAction("select-preset", { presetId: "architectural" });
+          triggerDashboardAction("modulate-weights", { weights: { cinema: 95, audio: 88, exploration: 65 } });
+          setTimeout(() => {
+            triggerDashboardAction("select-preset", { presetId: "melancholy" });
+            triggerDashboardAction("modulate-weights", { weights: { cinema: 80, audio: 96, exploration: 82 } });
+          }, 8000);
+          window.scrollTo({ top: 650, behavior: "smooth" });
+        },
+      },
+      {
+        delay: 130000,
+        step: 9,
+        subtitle: "9/10: Specialized Autonomous Agents — Travel, Match & Studio Architecture",
+        action: () => {
+          window.scrollTo({ top: document.body.scrollHeight - 1050, behavior: "smooth" });
+        },
+      },
+      {
+        delay: 142000,
+        step: 10,
+        subtitle: "10/10: Jeevan AI Overview — Ready for Live Deployment",
+        action: () => {
+          triggerDashboardAction("switch-tab", { tab: "travel" });
+          triggerDashboardAction("select-preset", { presetId: "architectural" });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+      },
+      {
+        delay: 150000,
+        step: 10,
+        subtitle: "2.5-Minute Prototype Tour Complete — Finalizing Video Capture...",
         action: () => {
           stopRecording();
         },
@@ -327,7 +374,7 @@ export function TourRecorder() {
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping shrink-0" />
               <div className="space-y-0.5 min-w-0">
                 <span className="text-[10px] uppercase font-mono text-indigo-400 font-bold block">
-                  GUIDED TOUR IN PROGRESS
+                  GUIDED TOUR • {formatTime(recordingSeconds)} / 02:30
                 </span>
                 <p className="font-semibold text-white truncate">{tourSubtitle}</p>
               </div>
@@ -394,7 +441,7 @@ export function TourRecorder() {
                   <span>Start Automated Guided Tour</span>
                 </div>
                 <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/20 font-mono">
-                  Auto 30s
+                  Auto 2m 30s
                 </span>
               </button>
 

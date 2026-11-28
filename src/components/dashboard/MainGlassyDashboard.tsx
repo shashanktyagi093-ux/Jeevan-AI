@@ -191,7 +191,7 @@ export function MainGlassyDashboard() {
   useEffect(() => {
     const handleTourAction = (e: Event) => {
       const customEvent = e as CustomEvent;
-      const { action, tab, city, presetId } = customEvent.detail || {};
+      const { action, tab, city, presetId, slot, weights: newWeights } = customEvent.detail || {};
       if (action === "switch-tab" && tab) {
         setActiveTab(tab);
       }
@@ -200,7 +200,7 @@ export function MainGlassyDashboard() {
       }
       if (action === "select-preset" && presetId) {
         const found = PRESETS.find((p) => p.id === presetId);
-        if (found) handleSelectPreset(found);
+        if (found) handleSelectPreset(found); } if (action === "filter-time" && slot) { setTimeFilter(slot); } if (action === "modulate-weights" && newWeights) { setWeights((prev) => ({ ...prev, ...newWeights }));
       }
     };
 

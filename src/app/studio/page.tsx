@@ -20,6 +20,7 @@ import {
 import { Navbar } from "@/components/shared/Navbar";
 import { Footer } from "@/components/shared/Footer";
 import { GlassyTelemetryBar } from "@/components/dashboard/GlassyTelemetryBar";
+import { TourRecorder } from "@/components/dashboard/TourRecorder";
 import { EntityTagInput } from "@/components/shared/EntityTagInput";
 import { AgentReasoningSteps } from "@/components/shared/AgentReasoningSteps";
 import { StudioDossierOutput } from "@/types/agent";
@@ -526,6 +527,7 @@ ${result.sonicIdentity.curatedArtists.map((a: any) => `  * ${a.name} (${a.qlooAf
         </div>
       </main>
 
+      <TourRecorder />
       <Footer />
     </div>
   );

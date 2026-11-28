@@ -17,6 +17,7 @@ import {
 import { Navbar } from "@/components/shared/Navbar";
 import { Footer } from "@/components/shared/Footer";
 import { GlassyTelemetryBar } from "@/components/dashboard/GlassyTelemetryBar";
+import { TourRecorder } from "@/components/dashboard/TourRecorder";
 import { EntityTagInput } from "@/components/shared/EntityTagInput";
 import { AgentReasoningSteps } from "@/components/shared/AgentReasoningSteps";
 import { CulturalNodeModal } from "@/components/shared/CulturalNodeModal";
@@ -485,6 +486,7 @@ export default function MatchPage() {
         />
       )}
 
+      <TourRecorder />
       <Footer />
     </div>
   );

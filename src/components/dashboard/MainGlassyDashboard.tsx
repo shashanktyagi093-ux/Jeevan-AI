@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   Compass,
@@ -26,6 +26,7 @@ import { InteractiveTasteRadar, RadarDimension } from "./InteractiveTasteRadar";
 import { InteractiveEqualizer, EqualizerWeights } from "./InteractiveEqualizer";
 import { InteractiveAudioSimulator } from "./InteractiveAudioSimulator";
 import { PinnedTripDrawer } from "./PinnedTripDrawer";
+import { TourRecorder } from "./TourRecorder";
 import { VenueGlassCard } from "./VenueGlassCard";
 import { CulturalNodeModal } from "@/components/shared/CulturalNodeModal";
 import { TravelVenueItem, TravelItineraryOutput } from "@/types/agent";
@@ -185,6 +186,27 @@ export function MainGlassyDashboard() {
     setCopiedHex(hex);
     setTimeout(() => setCopiedHex(null), 1800);
   };
+
+  // Listen to Tour Recorder events for automated prototype walkthroughs
+  useEffect(() => {
+    const handleTourAction = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      const { action, tab, city, presetId } = customEvent.detail || {};
+      if (action === "switch-tab" && tab) {
+        setActiveTab(tab);
+      }
+      if (action === "select-city" && city) {
+        setSelectedCity(city);
+      }
+      if (action === "select-preset" && presetId) {
+        const found = PRESETS.find((p) => p.id === presetId);
+        if (found) handleSelectPreset(found);
+      }
+    };
+
+    window.addEventListener("jeevan-tour-action", handleTourAction);
+    return () => window.removeEventListener("jeevan-tour-action", handleTourAction);
+  }, []);
 
   return (
     <div className="w-full flex flex-col space-y-6">
@@ -613,6 +635,9 @@ export function MainGlassyDashboard() {
         onRemovePin={(name) => setPinnedVenues((prev) => prev.filter((p) => p.name !== name))}
         onClearPins={() => setPinnedVenues([])}
       />
+
+      {/* Floating Prototype Tour Video Recorder */}
+      <TourRecorder />
 
       {/* Venue Detail Modal */}
       {inspectVenue && (
